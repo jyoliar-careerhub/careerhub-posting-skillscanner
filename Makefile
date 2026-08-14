@@ -34,9 +34,8 @@ stop:
 ## restart: stops and starts the application
 restart: stop start
 
-proto:
-	@export PATH="$PATH:$(go env GOPATH)/bin"
-	@protoc careerhub/posting_service/skillscanner/scanner_grpc/*.proto  --go_out=. --go-grpc_out=. --go-grpc_opt=paths=source_relative --go_opt=paths=source_relative  --proto_path=.
+# proto 타겟은 없다 — gRPC 계약의 원천은 provider 저장소이고(ADR-0020), 이 저장소는
+# 생성물을 공표 좌표(go.mod의 api/scanner 태그 핀)로 결합한다. 여기서 재생성하지 않는다.
 
 ## test: runs all tests
 test:	

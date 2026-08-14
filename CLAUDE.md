@@ -14,8 +14,9 @@ make build          # Go 바이너리(myapp) 컴파일
 make run            # 빌드 후 실행 (GRPC_ENDPOINT 환경변수 필요)
 make test           # 전체 테스트 실행 (go test -p 1 -timeout 300s ./...)
 make clean          # 바이너리 제거 및 go clean
-make proto          # .proto 파일로부터 gRPC 코드 재생성 (protoc 필요)
 ```
+
+**gRPC 재생성 타겟은 없다** — proto는 이 저장소에 없고, provider가 공표한 계약 모듈을 `go.mod`의 태그 핀으로 결합한다(아래 참조).
 
 단일 테스트 실행:
 ```bash
@@ -34,7 +35,7 @@ go test -run TestFunctionName ./careerhub/posting_service/skillscanner/...
 |--------|------|
 | `app` | 핵심 비즈니스 로직. gRPC 스트림으로 공고/스킬 조회 후 매칭 결과 전송 |
 | `regexp_utils` | 스킬명 정규식 매칭. 전처리(특수문자 이스케이프, 대소문자 무시), 단어 경계/접두어 매칭 지원 |
-| `scanner_grpc` | protobuf/gRPC 자동 생성 코드. `grpc.proto`에서 생성됨 — 직접 수정 금지 |
+| `scanner_grpc` | **이 저장소에 없다.** provider가 공표한 계약 모듈 `github.com/jyoliar-careerhub/careerhub-posting-service/api/scanner`를 `go.mod`가 태그로 핀한다(ADR-0020 — 계약 원천은 provider 저장소). Go 패키지 이름이 `scanner_grpc`라 import에 별칭을 명시한다. 계약이 바뀌면 provider가 새 좌표를 공표하고 이 저장소는 핀을 올린다. 저장소가 private이라 `GOPRIVATE=github.com/jyoliar-careerhub/*`와 자격증명이 필요하다 |
 | `vars` | 환경변수 로딩 |
 | `logger` | stdout + HTTP API 이중 출력 로거 |
 

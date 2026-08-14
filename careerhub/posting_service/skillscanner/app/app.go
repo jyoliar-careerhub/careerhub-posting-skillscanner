@@ -6,7 +6,7 @@ import (
 	"regexp"
 
 	"github.com/jae2274/careerhub-posting-skillscanner/careerhub/posting_service/skillscanner/regexp_utils"
-	"github.com/jae2274/careerhub-posting-skillscanner/careerhub/posting_service/skillscanner/scanner_grpc"
+	scanner_grpc "github.com/jyoliar-careerhub/careerhub-posting-service/api/scanner"
 	"github.com/jae2274/goutils/enum"
 	"github.com/jae2274/goutils/ptr"
 	"github.com/jae2274/goutils/terr"
