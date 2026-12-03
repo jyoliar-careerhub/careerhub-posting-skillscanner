@@ -5,9 +5,9 @@ import (
 	"os"
 
 	"github.com/jae2274/careerhub-posting-skillscanner/careerhub/posting_service/skillscanner/app"
-	"github.com/jae2274/careerhub-posting-skillscanner/careerhub/posting_service/skillscanner/scanner_grpc"
 	"github.com/jae2274/careerhub-posting-skillscanner/careerhub/posting_service/skillscanner/vars"
 	"github.com/jae2274/goutils/llog"
+	scanner_grpc "github.com/jyoliar-careerhub/careerhub-posting-service/api/scanner"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 )

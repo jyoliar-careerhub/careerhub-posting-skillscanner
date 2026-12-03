@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/jae2274/careerhub-posting-skillscanner/careerhub/posting_service/skillscanner/app"
-	"github.com/jae2274/careerhub-posting-skillscanner/careerhub/posting_service/skillscanner/scanner_grpc"
+	scanner_grpc "github.com/jyoliar-careerhub/careerhub-posting-service/api/scanner"
 	"github.com/stretchr/testify/require"
 )
 
